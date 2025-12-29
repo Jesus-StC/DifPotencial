@@ -26,33 +26,85 @@ public class FPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
+        btnCaidaTension = new javax.swing.JButton();
+        btnCalculoTaps = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
+        escritorio = new javax.swing.JDesktopPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jButton1.setText("Ingresar");
-        jButton1.setBorder(javax.swing.BorderFactory.createBevelBorder(null));
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCaidaTension.setText("Caída de tensión");
+        btnCaidaTension.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        btnCaidaTension.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCaidaTension.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCaidaTensionActionPerformed(evt);
+            }
+        });
+
+        btnCalculoTaps.setText("Cálculo de taps");
+        btnCalculoTaps.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCalculoTapsActionPerformed(evt);
+            }
+        });
+
+        btnSalir.setText("Salir");
+        btnSalir.setToolTipText("");
+
+        javax.swing.GroupLayout escritorioLayout = new javax.swing.GroupLayout(escritorio);
+        escritorio.setLayout(escritorioLayout);
+        escritorioLayout.setHorizontalGroup(
+            escritorioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        escritorioLayout.setVerticalGroup(
+            escritorioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 355, Short.MAX_VALUE)
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(162, 162, 162)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(178, Short.MAX_VALUE))
+                .addContainerGap(259, Short.MAX_VALUE)
+                .addComponent(btnCaidaTension, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(44, 44, 44)
+                .addComponent(btnCalculoTaps)
+                .addGap(45, 45, 45)
+                .addComponent(btnSalir)
+                .addContainerGap())
+            .addComponent(escritorio, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(123, 123, 123)
-                .addComponent(jButton1)
-                .addContainerGap(157, Short.MAX_VALUE))
+                .addComponent(escritorio)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSalir)
+                    .addComponent(btnCalculoTaps, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCaidaTension, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCaidaTensionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCaidaTensionActionPerformed
+        // TODO add your handling code here:
+        DifTension dift = new DifTension();
+        escritorio.add(dift);
+        dift.show();
+    }//GEN-LAST:event_btnCaidaTensionActionPerformed
+
+    private void btnCalculoTapsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalculoTapsActionPerformed
+        // TODO add your handling code here:
+        TapsTransformador taps = new TapsTransformador();
+        escritorio.add(taps);
+        taps.show();
+    }//GEN-LAST:event_btnCalculoTapsActionPerformed
 
     /**
      * @param args the command line arguments
@@ -83,6 +135,7 @@ public class FPrincipal extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
             public void run() {
                 new FPrincipal().setVisible(true);
             }
@@ -90,6 +143,9 @@ public class FPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnCaidaTension;
+    private javax.swing.JButton btnCalculoTaps;
+    private javax.swing.JButton btnSalir;
+    private javax.swing.JDesktopPane escritorio;
     // End of variables declaration//GEN-END:variables
 }
