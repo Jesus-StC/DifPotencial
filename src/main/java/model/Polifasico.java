@@ -9,32 +9,37 @@ package model;
  * @author USUARIO
  */
 public abstract class Polifasico {
-    protected int I;
-    protected float P;
+    protected double I; // Corriente
+    protected double P; // Potencia
 
-    public Polifasico(int P){
+    public Polifasico(double P){
         this.P = P;
     }
-    public Polifasico(int I, int P){
+    public Polifasico(double I, double P){
         this.I = I;
         this.P = P;
     }
-    public int getI() {
+    public double getI() {
         return I;
     }
 
-    public void setI(int I) {
+    public void setI(double I) {
         this.I = I;
     }
 
 
-    public float getP() {
+    public double getP() {
         return P;
     }
 
-    public void setP(int P) {
+    public void setP(double P) {
         this.P = P;
     }
     
-    public abstract float calculaCorriente(int P);
+    public abstract double calculaCorriente(double P);
+    
+    public double corregirConductividad(double conduct20, int tempOperacion){
+        double alphaCobre = 0.00393;
+        return conduct20 / (1 + alphaCobre*(tempOperacion - 20));
+    }
 }

@@ -5,6 +5,7 @@
 package frames;
 
 import model.Constante;
+import model.Monofasico;
 import model.Trifasico;
 
 /**
@@ -14,8 +15,10 @@ import model.Trifasico;
 public class DifTension extends javax.swing.JInternalFrame {
 
     Trifasico t;
-    int cond = 0, p = 0;
-    float l = 0, sec = 0;
+    Monofasico m;
+    double cond = 0, p = 0;
+    double l = 0, sec = 0;
+    String seleccion;
     /**
      * Creates new form FPrincipal
      */
@@ -46,7 +49,7 @@ public class DifTension extends javax.swing.JInternalFrame {
         tfCaidaTension = new javax.swing.JTextField();
         btnCalcular = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cbSistema = new javax.swing.JComboBox<>();
 
         setClosable(true);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -82,7 +85,7 @@ public class DifTension extends javax.swing.JInternalFrame {
 
         jLabel5.setText("Sistema:");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "---Seleccionar---", "Monofásico", "Trifásico" }));
+        cbSistema.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "---Seleccionar---", "Monofásico", "Trifásico" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -105,7 +108,7 @@ public class DifTension extends javax.swing.JInternalFrame {
                                 .addComponent(jLabel1)
                                 .addGap(121, 121, 121)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cbSistema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(tfPotencia, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
@@ -137,7 +140,7 @@ public class DifTension extends javax.swing.JInternalFrame {
                 .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cbSistema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
@@ -170,14 +173,32 @@ public class DifTension extends javax.swing.JInternalFrame {
     private void btnCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularActionPerformed
 
         seleccionRButton();
-        p = Integer.parseInt(tfPotencia.getText());
-        l = Integer.parseInt(tfLongitud.getText());
-        sec =(float) (Float.parseFloat(tfSeccion.getText())*Math.pow(10, -6));
-        t = new Trifasico(p);
-        float cai = t.calculaCaidaTension(p, l, sec, cond);
-        tfCaidaTension.setText(String.valueOf(cai));
+        p = Double.parseDouble(tfPotencia.getText());
+        l = Double.parseDouble(tfLongitud.getText());
+        sec = Double.parseDouble(tfSeccion.getText())*Math.pow(10, -6);
+        seleccion = cbSistema.getSelectedItem().toString();
+        double resultado = 0;
+        
+        switch (seleccion) {
+            case "Monofásico":
+                m = new Monofasico(p);
+                resultado = m.calculaCaidaTension(p, l, sec, cond);
+                break;
+            
+            case "Trifásico":
+                t = new Trifasico(p);
+                resultado = t.calculaCaidaTension(p, l, sec, cond);
+                break;
+                
+            default:
+                throw new AssertionError();
+        }
+        
+        tfCaidaTension.setText(String.valueOf(resultado));
     }//GEN-LAST:event_btnCalcularActionPerformed
 
+    
+    
     private void seleccionRButton(){
         if(opcCobre.isSelected()){
             cond = Constante.conductividadCu;
@@ -194,7 +215,7 @@ public class DifTension extends javax.swing.JInternalFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCalcular;
     private javax.swing.ButtonGroup btnGrupo1;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> cbSistema;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

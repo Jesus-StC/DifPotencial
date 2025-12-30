@@ -8,26 +8,26 @@ package model;
  * @author USUARIO
  */
 public class Trifasico extends Polifasico{
-    float L;
-    float Secc;
+    double L; // Longitud de la línea
+    double Secc; // Seccion del cable
     
-    public Trifasico(int P){
+    public Trifasico(double P){
         super(P);
     }
-    public Trifasico(int I, int P){
+    public Trifasico(double I, double P){
         super(I,P);
     }
 
     @Override
-    public float calculaCorriente(int P) {
-        float I;
-        I = (float) (P/(Constante.VTrif*Constante.cosphi));
+    public double calculaCorriente(double P) {
+        double I;
+        I = (P/(Math.sqrt(3)*Constante.VTrif*Constante.cosphi));
         return I;
     }
 
-    public float calculaCaidaTension(int P, float L, float Secc, int conduct) {
-        float DV;
-        DV = (float) ((Math.sqrt(3)*L*calculaCorriente(P)*Constante.cosphi)/(Secc*conduct));
+    public double calculaCaidaTension(double P, double L, double Secc, double conduct) {
+        double DV;
+        DV = ((Math.sqrt(3)*L*calculaCorriente(P)*Constante.cosphi)/(Secc*conduct));
         return DV;
     }
 

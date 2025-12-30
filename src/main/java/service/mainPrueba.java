@@ -17,9 +17,9 @@ public class mainPrueba {
         int l = 100, cond = 56000000; 
         float s = (float) 0.000025;
         Trifasico tri = new Trifasico(i,p);
-        float t = tri.calculaCorriente(p);
+        double t = tri.calculaCorriente(p);
         System.out.println(t);
-        float ca = tri.calculaCaidaTension(p, l, s, cond);
+        double ca = tri.calculaCaidaTension(p, l, s, cond);
         System.out.println(ca);
     }
 }
